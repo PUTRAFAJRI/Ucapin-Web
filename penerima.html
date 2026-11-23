@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ucapin — Ada Pesan Spesial Untukmu!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="receiver-body">
+
+  <!-- FLOATING AUDIO CONTROLLER -->
+  <div class="audio-control-bar">
+    <button class="audio-btn" id="audioToggleBtn" type="button" title="Putar / Heningkan Musik">
+      <span class="audio-icon" id="audioIcon">🎵</span>
+      <span id="audioLabel">Musik: Aktif</span>
+    </button>
+  </div>
+
+  <main class="receiver-stage">
+
+    <!-- TAHAP 1: AMPLOP INTERAKTIF 2-STEP CLICK SESUAI ILUSTRASI -->
+    <div class="envelope-scene" id="envelopeScene">
+      <div class="envelope-greeting">
+        <p class="envelope-pre">Sebuah kartu ucapan hangat telah tiba</p>
+        <h1 class="envelope-recipient" id="envelopeToText">Untukmu yang Berharga</h1>
+      </div>
+
+      <div class="envelope-wrapper" id="envelopeBtn" role="button" tabindex="0" title="Klik untuk membuka">
+        <div class="envelope" id="envelopeElement">
+          <!-- 1. Bagian belakang dalam amplop -->
+          <div class="envelope-back"></div>
+
+          <!-- 2. KARTU UCAPAN ASLI DI DALAM AMPLOP (Meluncur keluar lewat atas) -->
+          <div class="envelope-card-insert" id="envelopeInsert">
+            <img id="peekCardBg" src="assets/images/card-1.png" alt="" class="peek-card-bg" />
+            <div class="peek-card-content">
+              <span class="peek-to" id="peekTo">UNTUK: SARAH</span>
+              <h3 class="peek-title playfair" id="peekTitle">Selamat Ulang Tahun!</h3>
+              <span class="peek-by" id="peekBy">by Dimas</span>
+              <span class="peek-tap-badge">Ketuk untuk baca penuh ✨</span>
+            </div>
+          </div>
+
+          <!-- 3. Kantong amplop depan (menutup rapat kiri, kanan, bawah) -->
+          <div class="envelope-pocket"></div>
+
+          <!-- 4. Tutup atas amplop yang melipat ke atas -->
+          <div class="envelope-flap" id="envelopeFlap"></div>
+
+          <!-- 5. Segel hati merah -->
+          <div class="envelope-seal" id="envelopeSeal"><span>♥</span></div>
+        </div>
+        <p class="envelope-prompt" id="envelopePrompt">Ketuk amplop untuk membuka ✨</p>
+      </div>
+    </div>
+
+    <!-- TAHAP 2: KARTU TERBUKA UTUH DENGAN EFEK 3D TILT -->
+    <div class="revealed-scene" id="revealedScene" style="display:none;">
+      <div class="receiver-top-brand">
+        <a href="index.html" class="logo logo--sm">ucapin</a>
+      </div>
+
+      <div class="card-display-wrap">
+        <div class="card-display tilt-card" id="finalCard">
+          <img id="finalCardBg" src="assets/images/card-1.png" alt="" class="card-display__bg" />
+          <div class="card-glare"></div>
+          <div class="card-display__content">
+            <span class="card-display__to" id="finalTo">Untuk: Sarah</span>
+            <h1 class="card-display__headline playfair" id="finalHeadline">Selamat Ulang Tahun!</h1>
+            <div class="card-display__divider"></div>
+            <p class="card-display__message" id="finalMessage">Semoga hari-harimu selalu dipenuhi senyuman dan kebahagiaan.</p>
+            <div class="card-display__footer">
+              <span class="card-display__from-label">Salam hangat dari,</span>
+              <span class="card-display__from-name" id="finalFrom">Dimas</span>
+            </div>
+          </div>
+          <div class="card-display__watermark">Dibuat dengan rasa di <strong>ucapin</strong></div>
+        </div>
+      </div>
+
+      <div class="receiver-actions">
+        <button id="btnBalas" class="btn-primary btn-lg" type="button">💌 Kirim Balasan Terima Kasih</button>
+        <button id="btnDownloadReceiver" class="btn-outline btn-lg" type="button">📥 Simpan Gambar Kartu (PNG)</button>
+        <a href="buat-kartu.html" class="btn-outline btn-lg">Buat Kartu Kamu Sendiri ✨</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL BALAS VIA WHATSAPP -->
+  <div class="modal-backdrop" id="replyModal">
+    <div class="modal-box">
+      <button class="modal-close" id="btnCloseReplyModal" type="button">✕</button>
+      <div class="modal-icon">💌</div>
+      <h3 class="modal-title">Kirim Balasan</h3>
+      <p class="modal-desc">Kirim ucapan terima kasih balik langsung melalui WhatsApp.</p>
+      <div class="form-group">
+        <textarea id="replyMessageInput" class="form-textarea" rows="3">Terima kasih banyak atas ucapannya yang begitu bermakna! ❤️</textarea>
+      </div>
+      <div class="modal-quick-actions">
+        <button id="btnSendWaReply" class="btn-wa" type="button">Kirim Balasan via WhatsApp 💬</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ucapin — Ucapan kecil. Bahagia yang besar.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="logo">ucapin</a>
+      <nav class="nav-links">
+        <a href="#momen" class="nav-link">Momen</a>
+        <a href="#template" class="nav-link nav-link--active">Template</a>
+        <a href="#cara-membuat" class="nav-link">Cara membuat</a>
+        <a href="penerima.html?demo=1" class="nav-link">Lihat Contoh Kartu</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="buat-kartu.html" class="btn-text">Masuk</a>
+        <a href="buat-kartu.html" class="btn-primary">Mulai gratis</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-drawer" id="navDrawer">
+      <nav class="nav-drawer__links">
+        <a href="#momen">Momen</a>
+        <a href="#template">Template</a>
+        <a href="#cara-membuat">Cara membuat</a>
+        <a href="penerima.html?demo=1">Lihat Contoh Kartu</a>
+        <a href="buat-kartu.html">Masuk</a>
+      </nav>
+      <a href="buat-kartu.html" class="btn-primary btn-block">Mulai gratis</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="hero__tagline">SEDIKIT KREASI, BANYAK ARTI</p>
+        <h1 class="hero__title">Ucapan kecil.<br>Bahagia yang besar.</h1>
+        <p class="hero__desc">
+          Buat kartu yang terasa seperti kamu.<br>
+          Pilih template, tulis pesan, tambahkan melodi musik, lalu bagikan dengan cara yang kamu suka.
+        </p>
+        <div class="hero__actions">
+          <a href="buat-kartu.html" class="btn-primary btn-lg">Buat kartu ucapan ✨</a>
+          <a href="#template" class="hero__link">Jelajahi template →</a>
+        </div>
+        <p class="hero__note">Tak perlu jago desain. Cukup punya cerita.</p>
+      </div>
+
+      <div class="hero__cards">
+        <a href="buat-kartu.html?theme=pastel&title=Selamat%20Ulang%20Tahun!" class="card-float card-float--left" title="Pilih template ini">
+          <div class="card-float__inner" style="background:#fbe2d4;">
+            <img src="assets/images/card-1.png" alt="" class="card-float__bg" />
+            <div class="card-float__msg">
+              <p class="card-float__greeting playfair">Selamat<br>ulang tahun!</p>
+              <p class="card-float__sub">Semoga semua harapanmu<br>menjadi kenyataan.</p>
+            </div>
+            <button class="card-float__save" type="button">
+              <img src="assets/icons/heart-card.svg" alt="Simpan" width="18" height="18" />
+            </button>
+          </div>
+        </a>
+        <a href="buat-kartu.html?theme=floral&title=Terima%20Kasih" class="card-float card-float--right" title="Pilih template ini">
+          <div class="card-float__inner" style="background:#f1e9dd;">
+            <img src="assets/images/card-2.png" alt="" class="card-float__bg" />
+            <div class="card-float__msg">
+              <p class="card-float__greeting playfair">Terima<br>kasih</p>
+              <p class="card-float__sub">Untuk semua hal kecil<br>yang begitu berarti.</p>
+            </div>
+            <button class="card-float__save" type="button">
+              <img src="assets/icons/heart-card.svg" alt="Simpan" width="18" height="18" />
+            </button>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORI MOMEN (SESUAI DESAIN FIGMA) -->
+  <section class="section section--momen" id="momen">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <h2 class="section__title">Rayakan Setiap Momen</h2>
+          <p class="section__desc">Ada kartu indah untuk setiap lembar cerita hidupmu.</p>
+        </div>
+      </div>
+
+      <div class="momen-grid">
+        <a href="buat-kartu.html?theme=pastel&title=Selamat%20Ulang%20Tahun!" class="momen-card">
+          <div class="momen-card__icon" style="background:#fce6db;">
+            <img src="assets/icons/cake-cat.svg" alt="" width="28" height="28" />
+          </div>
+          <span class="momen-card__name">Ulang Tahun</span>
+        </a>
+        <a href="buat-kartu.html?theme=floral&title=Terima%20Kasih" class="momen-card">
+          <div class="momen-card__icon" style="background:#e7ddfb;">
+            <img src="assets/icons/flower-cat.svg" alt="" width="28" height="28" />
+          </div>
+          <span class="momen-card__name">Terima Kasih</span>
+        </a>
+        <a href="buat-kartu.html?theme=wedding&title=Bahagia%20Selamanya" class="momen-card">
+          <div class="momen-card__icon" style="background:#fbe8f0;">
+            <img src="assets/icons/heart-cat.svg" alt="" width="28" height="28" />
+          </div>
+          <span class="momen-card__name">Pernikahan</span>
+        </a>
+        <a href="buat-kartu.html?theme=grad&title=Kamu%20Hebat!" class="momen-card">
+          <div class="momen-card__icon" style="background:#eaf0ff;">
+            <img src="assets/icons/graduation-cap.svg" alt="" width="28" height="28" />
+          </div>
+          <span class="momen-card__name">Kelulusan</span>
+        </a>
+        <a href="buat-kartu.html?theme=floral&title=Selamat%20Hari%20Raya" class="momen-card">
+          <div class="momen-card__icon" style="background:#e6f3ee;">
+            <img src="assets/icons/moon-star.svg" alt="" width="28" height="28" />
+          </div>
+          <span class="momen-card__name">Hari Raya</span>
+        </a>
+        <a href="buat-kartu.html?theme=pastel&title=Semangat%20Selalu!" class="momen-card">
+          <div class="momen-card__icon" style="background:#fff7e9;">
+            <img src="assets/icons/sun.svg" alt="" width="28" height="28" />
+          </div>
+          <span class="momen-card__name">Semangat</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATE PILIHAN -->
+  <section class="section" id="template">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <h2 class="section__title">Favorit banyak hati</h2>
+          <p class="section__desc">Template populer, siap jadi lebih personal.</p>
+        </div>
+        <a href="buat-kartu.html" class="link-arrow">Lihat semua template →</a>
+      </div>
+
+      <div class="filter-row">
+        <button class="chip chip--active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="ultah">Ulang tahun</button>
+        <button class="chip" data-filter="makasih">Terima kasih</button>
+        <button class="chip" data-filter="nikah">Pernikahan</button>
+        <button class="chip" data-filter="lulus">Kelulusan</button>
+      </div>
+
+      <div class="template-grid">
+        <div class="tcard" data-category="ultah">
+          <a href="buat-kartu.html?theme=pastel&title=Selamat%20Ulang%20Tahun!" class="tcard__link">
+            <div class="tcard__preview" style="background:#fbe2d4;">
+              <img src="assets/images/card-1.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Selamat<br>ulang tahun!</p>
+                <p class="tcard__sub">Semoga semua harapanmu<br>menjadi kenyataan.</p>
+              </div>
+              <button class="tcard__save" type="button"><img src="assets/icons/heart-card.svg" alt="" width="25" height="25" /></button>
+            </div>
+          </a>
+          <p class="tcard__name">Pesta pastel</p>
+          <div class="tcard__meta"><span class="tcard__cat">Ulang tahun</span><span class="tcard__access">Gratis</span></div>
+        </div>
+
+        <div class="tcard" data-category="makasih">
+          <a href="buat-kartu.html?theme=floral&title=Terima%20Kasih" class="tcard__link">
+            <div class="tcard__preview" style="background:#f1e9dd;">
+              <img src="assets/images/card-2.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Terima<br>kasih</p>
+                <p class="tcard__sub">Untuk semua hal kecil<br>yang begitu berarti.</p>
+              </div>
+              <button class="tcard__save" type="button"><img src="assets/icons/heart-card.svg" alt="" width="25" height="25" /></button>
+            </div>
+          </a>
+          <p class="tcard__name">Bunga untukmu</p>
+          <div class="tcard__meta"><span class="tcard__cat">Terima kasih</span><span class="tcard__access">Gratis</span></div>
+        </div>
+
+        <div class="tcard" data-category="nikah">
+          <a href="buat-kartu.html?theme=wedding&title=Bahagia%20Selamanya" class="tcard__link">
+            <div class="tcard__preview" style="background:#efe3f5;">
+              <img src="assets/images/card-3.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Bahagia<br>selamanya</p>
+                <p class="tcard__sub">Dua hati, satu cerita.<br>Selamat menempuh hidup baru.</p>
+              </div>
+              <button class="tcard__save" type="button"><img src="assets/icons/heart-card.svg" alt="" width="25" height="25" /></button>
+            </div>
+          </a>
+          <p class="tcard__name">Janji selamanya</p>
+          <div class="tcard__meta"><span class="tcard__cat">Pernikahan</span><span class="tcard__access tcard__access--plus">Plus</span></div>
+        </div>
+
+        <div class="tcard" data-category="lulus">
+          <a href="buat-kartu.html?theme=grad&title=Kamu%20Hebat!" class="tcard__link">
+            <div class="tcard__preview" style="background:#dceafb;">
+              <img src="assets/images/card-4.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Kamu<br>hebat!</p>
+                <p class="tcard__sub">Satu mimpi terwujud.<br>Saatnya mengejar yang baru.</p>
+              </div>
+              <button class="tcard__save" type="button"><img src="assets/icons/heart-card.svg" alt="" width="25" height="25" /></button>
+            </div>
+          </a>
+          <p class="tcard__name">Langkah baru</p>
+          <div class="tcard__meta"><span class="tcard__cat">Kelulusan</span><span class="tcard__access">Gratis</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA MEMBUAT -->
+  <section class="section section--alt" id="cara-membuat">
+    <div class="container">
+      <h2 class="section__title">Dari ide jadi ucapan</h2>
+      <p class="section__desc">Tak perlu jago desain. Cukup punya cerita.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step__line"></div>
+          <span class="step__num">01</span>
+          <h3 class="step__title">Pilih yang kamu suka</h3>
+          <p class="step__desc">Temukan template yang pas untuk momennya.</p>
+        </div>
+        <div class="step">
+          <div class="step__line"></div>
+          <span class="step__num">02</span>
+          <h3 class="step__title">Tambahkan sentuhanmu</h3>
+          <p class="step__desc">Tulis pesan, ganti warna, dan pasang musik melodi.</p>
+        </div>
+        <div class="step">
+          <div class="step__line"></div>
+          <span class="step__num">03</span>
+          <h3 class="step__title">Bagikan kebahagiaan</h3>
+          <p class="step__desc">Kirim link atau simpan kartu sebagai gambar untuk orang tersayang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-cta">
+      <div class="container footer-cta__inner">
+        <div class="footer-cta__text">
+          <h2 class="footer-cta__title">Ada yang ingin kamu sampaikan?</h2>
+          <p class="footer-cta__desc">Mulai dari satu kartu. Buat hari seseorang jadi lebih berarti.</p>
+        </div>
+        <a href="buat-kartu.html" class="btn-white">Buat kartu ucapan</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <div class="container footer-bar__inner">
+        <span class="logo logo--sm">ucapin</span>
+        <nav class="footer-nav">
+          <a href="#">Tentang kami</a>
+          <a href="#">Bantuan</a>
+          <a href="#">Privasi</a>
+        </nav>
+        <span class="footer-copy">© 2026 ucapin</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ucapin — Buat Kartu Ucapan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="editor-body">
+
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="logo">ucapin</a>
+      <div class="nav-editor-meta">
+        <span class="badge-pill">Mode Studio</span>
+        <span class="editor-subtitle">Editor Kartu Interaktif</span>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-text">Batal</a>
+        <button id="btnShareTop" class="btn-primary" type="button">Dapatkan Link Kartu</button>
+      </div>
+    </div>
+    <div class="nav-divider"></div>
+  </header>
+
+  <main class="editor-workspace">
+    <div class="container editor-grid">
+
+      <!-- FORM CONTROLS -->
+      <section class="editor-form-panel">
+        <div class="panel-header">
+          <h1 class="panel-title">Sesuaikan Kartumu</h1>
+          <p class="panel-desc">Ubah teks, pilih tema, dengarkan melodi musik, dan unduh hasil kartu.</p>
+        </div>
+
+        <form id="cardForm" onsubmit="return false;">
+
+          <div class="form-group">
+            <label class="form-label">Pilih Tema &amp; Nuansa</label>
+            <div class="theme-selector" id="themeSelector">
+              <button type="button" class="theme-option active" data-theme="pastel" data-bg="#fbe2d4" data-img="assets/images/card-1.png">
+                <span class="theme-color-dot" style="background:#fbe2d4;"></span><span>Pastel Peach</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="floral" data-bg="#f1e9dd" data-img="assets/images/card-2.png">
+                <span class="theme-color-dot" style="background:#f1e9dd;"></span><span>Floral Cream</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="wedding" data-bg="#efe3f5" data-img="assets/images/card-3.png">
+                <span class="theme-color-dot" style="background:#efe3f5;"></span><span>Lilac Grace</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="grad" data-bg="#dceafb" data-img="assets/images/card-4.png">
+                <span class="theme-color-dot" style="background:#dceafb;"></span><span>Sky Blue</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="recipientInput" class="form-label">Nama Penerima</label>
+              <input type="text" id="recipientInput" class="form-input" placeholder="contoh: Sarah" value="Sarah" maxlength="30" />
+            </div>
+            <div class="form-group">
+              <label for="senderInput" class="form-label">Nama Pengirim</label>
+              <input type="text" id="senderInput" class="form-input" placeholder="contoh: Dimas" value="Dimas" maxlength="30" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="headlineInput" class="form-label">Judul Kartu</label>
+            <input type="text" id="headlineInput" class="form-input" placeholder="contoh: Selamat Ulang Tahun!" value="Selamat Ulang Tahun!" maxlength="60" />
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="messageInput" class="form-label">Pesan Pribadi Dari Hati</label>
+              <span class="char-count" id="charCount">0/400</span>
+            </div>
+            <textarea id="messageInput" class="form-textarea" rows="4" placeholder="Tuliskan ucapan dan harapan terbaikmu..." maxlength="400">Semoga semua harapan dan impianmu menjadi kenyataan di hari yang penuh berkah ini. Terima kasih telah selalu menjadi sosok yang luar biasa!</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Melodi Musik (Multimedia Audio)</label>
+            <div class="music-selector">
+              <label class="music-option">
+                <input type="radio" name="musicChoice" value="ceria" checked />
+                <span class="music-box">
+                  <span class="music-icon">🎵</span>
+                  <span class="music-text">Melodi Ceria (Akustik Kalimba)</span>
+                  <button type="button" class="btn-play-preview" data-preview-music="ceria" title="Coba dengarkan">▶ Tes Suara</button>
+                </span>
+              </label>
+              <label class="music-option">
+                <input type="radio" name="musicChoice" value="hangat" />
+                <span class="music-box">
+                  <span class="music-icon">✨</span>
+                  <span class="music-text">Melodi Lembut (Piano Ballad)</span>
+                  <button type="button" class="btn-play-preview" data-preview-music="hangat" title="Coba dengarkan">▶ Tes Suara</button>
+                </span>
+              </label>
+              <label class="music-option">
+                <input type="radio" name="musicChoice" value="none" />
+                <span class="music-box">
+                  <span class="music-icon">🔇</span>
+                  <span class="music-text">Tanpa Musik</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button type="button" id="btnDownloadCard" class="btn-outline btn-block">
+              📥 Unduh Kartu sebagai Gambar (PNG)
+            </button>
+            <button type="button" id="btnPreviewPenerima" class="btn-outline btn-block">
+              👁️ Pratinjau Buka Amplop
+            </button>
+            <button type="button" id="btnGenerateLink" class="btn-primary btn-block btn-lg">
+              Selesai &amp; Dapatkan Link Kartu ✨
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- LIVE PREVIEW WITH 3D TILT EFFECT -->
+      <section class="editor-preview-panel">
+        <div class="preview-sticky-wrap">
+          <div class="preview-header">
+            <span class="preview-title">Live 3D Preview</span>
+            <span class="preview-tip">Gerakkan kursor di atas kartu untuk efek tilt</span>
+          </div>
+
+          <div class="preview-card-container">
+            <div class="live-card tilt-card" id="liveCard" style="background:#fbe2d4;">
+              <img id="liveCardBg" src="assets/images/card-1.png" alt="" class="live-card__bg" />
+              <div class="card-glare"></div>
+              <div class="live-card__content">
+                <span class="live-card__to" id="liveTo">Untuk: Sarah</span>
+                <h2 class="live-card__headline playfair" id="liveHeadline">Selamat Ulang Tahun!</h2>
+                <p class="live-card__message" id="liveMessage">Semoga semua harapan dan impianmu menjadi kenyataan di hari yang penuh berkah ini.</p>
+                <div class="live-card__from-wrap">
+                  <span class="live-card__heart">♥</span>
+                  <span class="live-card__from" id="liveFrom">Dari: Dimas</span>
+                </div>
+              </div>
+              <div class="live-card__badge">ucapin</div>
+            </div>
+          </div>
+
+          <p class="preview-notice">💡 Kartu dapat diunduh langsung sebagai file gambar resolusi tinggi (PNG).</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL SHARE -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-box">
+      <button class="modal-close" id="btnCloseModal" type="button">✕</button>
+      <div class="modal-icon">🎉</div>
+      <h3 class="modal-title">Kartu Siap Dikirim!</h3>
+      <p class="modal-desc">Salin tautan unik di bawah atau kirim langsung melalui WhatsApp.</p>
+      <div class="share-url-box">
+        <input type="text" id="shareUrlInput" class="share-url-input" readonly />
+        <button id="btnCopyUrl" class="btn-primary btn-sm" type="button">Salin Link</button>
+      </div>
+      <div class="modal-quick-actions">
+        <a id="btnWaShare" href="#" target="_blank" class="btn-wa">Kirim via WhatsApp 💬</a>
+        <a id="btnDirectOpen" href="#" class="btn-text">Buka Halaman Penerima Sekarang →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
