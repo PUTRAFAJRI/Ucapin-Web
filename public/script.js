@@ -150,16 +150,16 @@ const audio = new SoundEngine();
 // DATA SHARED (single source of truth)
 // ==============================================
 const THEMES = {
-  pastel:  { bg: '#fbe2d4', img: 'assets/images/card-1.png' },
-  floral:  { bg: '#f1e9dd', img: 'assets/images/card-2.png' },
-  wedding: { bg: '#efe3f5', img: 'assets/images/card-3.png' },
-  grad:    { bg: '#dceafb', img: 'assets/images/card-4.png' },
-  modern:  { bg: '#fef3c7', img: 'assets/images/card-5.png' },
-  dark:    { bg: '#e2e8f0', img: 'assets/images/card-6.png' },
-  retro:   { bg: '#ffedd5', img: 'assets/images/card-7.png' },
-  soft:    { bg: '#f0fdf4', img: 'assets/images/card-8.png' },
-  elegant: { bg: '#faf5ff', img: 'assets/images/card-9.png' },
-  kids:    { bg: '#fff1f2', img: 'assets/images/card-10.png' }
+  pastel:  { bg: '#fbe2d4', img: '/assets/images/card-1.png' },
+  floral:  { bg: '#f1e9dd', img: '/assets/images/card-2.png' },
+  wedding: { bg: '#efe3f5', img: '/assets/images/card-3.png' },
+  grad:    { bg: '#dceafb', img: '/assets/images/card-4.png' },
+  modern:  { bg: '#fef3c7', img: '/assets/images/card-5.png' },
+  dark:    { bg: '#e2e8f0', img: '/assets/images/card-6.png' },
+  retro:   { bg: '#ffedd5', img: '/assets/images/card-7.png' },
+  soft:    { bg: '#f0fdf4', img: '/assets/images/card-8.png' },
+  elegant: { bg: '#faf5ff', img: '/assets/images/card-9.png' },
+  kids:    { bg: '#fff1f2', img: '/assets/images/card-10.png' }
 };
 
 // Konfeti sederhana tanpa dependensi eksternal
