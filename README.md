@@ -1,96 +1,113 @@
-# ucapin — Frontend Tube Sismul
+# ucapin — Kartu Ucapan Digital Interaktif
 
-Aplikasi kartu ucapan interaktif (multimedia). Frontend-only, HTML/CSS/JS. Dibangun untuk kolaborasi dengan tim: teman akan mengerjakan fitur editor & receiver setelah dasar sudah solid.
+Buat kartu ucapan digital, bagikan lewat shortlink, penerima buka amplop animasi + musik.
+Node.js/Express + MongoDB, frontend vanilla HTML/CSS/JS.
+
+**Live:** https://ucapin-delta.vercel.app
 
 ---
 
-## Struktur folder
+## Fitur
+
+- **10 tema** kartu (pastel, floral, wedding, grad, modern, dark, retro, soft, elegant, kids)
+- **Shortlink** `/k/:slug` — kartu tersimpan di MongoDB, berlaku **90 hari**
+- **Animasi amplop 2-step** + konfeti di halaman penerima
+- **Musik procedural** Web Audio API (ceria / hangat / none) — tanpa file audio, tanpa YouTube
+- **Unduh kartu PNG** (resolusi 2x, wrap teks otomatis)
+- **Share WhatsApp** + salin link satu klik
+- **OG tags dinamis** — preview WhatsApp menampilkan nama penerima + gambar tema
+- Responsif (mobile-first), `prefers-reduced-motion` aware
+
+---
+
+## Struktur
 
 ```
-C:\sem 3\tubes sismul\
-├─ index.html        — landing page (hero, kategori, template, footer)
-├─ buat-kartu.html   — editor kartu (tema, teks, musik, preview, unduhan)
-├─ penerima.html     — halaman penerima (animasi amplop 2-step, musik, unduhan)
-├─ style.css         — gaya global, komponen, halaman
-├─ script.js         — logika: SoundEngine, 3D tilt, Canvas export, editor & receiver
-└─ assets/
-   ├─ images/      (card-1..card-10, user-avatar)
-   └─ icons/       (33 ikon: heart-cat, cake-cat, dll)
+.
+├─ server.js            — Express API, shortlink, OG injection, Mongo + fallback memori
+├─ public/
+│  ├─ index.html        — landing page
+│  ├─ buat-kartu.html   — editor kartu
+│  ├─ penerima.html     — halaman penerima (amplop)
+│  ├─ 404.html
+│  ├─ style.css
+│  ├─ script.js         — SoundEngine, 3D tilt, export PNG, editor & receiver
+│  ├─ manifest.json, robots.txt, sitemap.xml
+│  └─ assets/images, assets/icons
+├─ vercel.json          — konfigurasi deploy Vercel
+└─ package.json
 ```
 
----
-
-## Cara jalanin
-
-1. Buka `index.html` di browser (rekomendasikan Chrome/Edge/Firefox terbaru).
-2. Semua fitur jalan tanpa backend — hanya file statis.
-3. Untuk test editor: buka `buat-kartu.html` — isi form, klik **Pratinjau**, **Unduh**, atau **Dapatkan Link**.
-4. Untuk test receiver: tambahkan parameter ke URL, contoh:
-   ```
-   penerima.html?demo=1           → jalankan alur demo otomatis
-   penerima.html?to=Nama&from=Saya&theme=pastel&title=Selamat&msg=Test
-   ```
+Semua aset di HTML pakai path **absolut** (`/assets/...`, `/style.css`, `/script.js`) supaya tetap benar saat dibuka dari URL bersarang `/k/:slug`.
 
 ---
 
-## Kontrak URL Parameter (shared between editor & receiver)
+## Jalan lokal
 
-| Param | Default | Valid values | Deskripsi |
-|-------|---------|--------------|-----------|
-| `theme` | `pastel` | `pastel`, `floral`, `wedding`, `grad` | Ganti latar/kartu |
-| `title` | — | any | Judul di atas kartu |
-| `msg` | — | any | Pesan di tengah kartu |
-| `to` | — | any | Nama penerima |
-| `from` | — | any | Nama pengirim |
-| `music` | `ceria` | `ceria`, `hangat`, `none` | Melody yang diputar di receiver |
+```bash
+npm install
+# buat .env
+# MONGODB_URI=mongodb+srv://...
+# PORT=3000
+npm run dev        # nodemon, atau: npm start
+```
 
-**Catatan:** Editor menghasilkan URL via `buildUrl()` dan membuka `penerima.html?`. Receiver membaca `URLSearchParams`. Pastikan nama param sesuai agar link share bekerja.
+Buka `http://localhost:3000`.
 
----
-
-## Fitur utama (sudah ada)
-
-- **Tema 4** (pastel/floral/wedding/grad) dengan latar & ikon khusus.
-- **Web Audio API** — efek flap kertas, chime, melodie ceria/lembut procedurale.
-- **3D tilt effect** pada kartu saat digerakkan mouse.
-- **Canvas PNG export** dengan wrap teks otomatis (judul, penerima, pesan, pengirim).
-- **Animasi amplop 2-step** di penerima (klik 1: flap terbuka, klik 2: kartu meluncur, konfetti, musik).
-- **Share WhatsApp** & kopi link satu klik.
-- **Responsive** (mobile-first via media queries).
+**Tanpa `MONGODB_URI`** app tetap jalan pakai penyimpanan memori — data hilang saat restart. Cocok untuk dev, **jangan** untuk produksi.
 
 ---
 
-## Fitur belum selesai / Known bugs (perhatikan teman)
+## API
 
-| Issue | File | Detail |
-|-------|------|--------|
-| ~~`burstConfetti` tak terdefinisi~~ | ~~`script.js:553`~~ | **FIXED** — fungsi konfeti sederhana tanpa dependensi eksternal ditambahkan. |
-| ~~Canvas export sebelum font siap~~ | ~~`script.js:184`~~ | **FIXED** — sekarang menunggu `document.fonts.ready` sebelum `bgImg.src` diproses. |
-| ~~`bgImg.onerror` tak ada~~ | ~~`script.js:197`~~ | **FIXED** — ditambahkan handler `onerror` + `alert`. |
-| ~~`THEMES` duplikat~~ | ~~`script.js:366` & `:481`~~ | **FIXED** — `THEMES` diekstrak ke satu objek global di atas sebagai single source of truth. |
-| Tidak ada `README` | — | Teman butuh dokumentasi cara kerja, struktur, dan daftar tugas. |
-| Modal tanpa Escape / focus trap | modal di `buat-kartu.html` & `penerima.html` | Hanya bisa tutup via ✕ atau klik backdrop. Tak ada `keydown` Escape, tak ada `aria-modal` / focus trap. |
-| Tak ada OG / Twitter meta | semua HTML | ~~Tidak ada~~ **FIXED** — `og:title`, `og:description`, `og:image`, `twitter:card`, `theme-color` ditambahkan. Catatan: `og:image` pakai path relatif; untuk preview sosmed produksi butuh URL absolut. |
-| `card-5.png`..`card-10.png` ada tapi tak terpakai | assets/images/ | Dikumpulkan tapi belum di-wire ke grid/katalog. |
-| ~~Tidak ada `prefers-reduced-motion`~~ | CSS/JS | **FIXED** — media query global + guard di `burstConfetti`. |
+| Method | Path | Keterangan |
+|--------|------|-----------|
+| `GET` | `/api/health` | Status server + `db: "mongo"`/`"memory"` |
+| `POST` | `/api/cards` | Buat kartu → `{ slug, shortUrl }` |
+| `GET` | `/api/cards/:slug` | Ambil data kartu |
+| `GET` | `/k/:slug` | Halaman penerima (HTML + OG tags dinamis) |
 
----
+Body `POST /api/cards`:
 
-## TODO (atau bisa diambil teman)
+```json
+{
+  "to": "Sarah", "from": "Dimas",
+  "title": "Selamat Ulang Tahun!",
+  "message": "Semoga bahagia selalu!",
+  "theme": "pastel", "music": "ceria"
+}
+```
 
-1. ~~Fix bug kritis: `burstConfetti()` — definisikan fungsi atau hapus panggilannya.~~ ✅
-2. ~~Tambah `document.fonts.ready` sebelum canvas draw di `downloadCardAsImage`.~~ ✅
-3. ~~Tambah `bgImg.onerror` handler agar user tau kalau gagal load.~~ ✅
-4. ~~Ekstrak `THEMES` ke satu tempat (misal `data/themes.js`) agar editor & receiver selalu konsisten.~~ ✅
-5. ~~Tambah OG meta tags di ketiga HTML untuk preview share link.~~ ✅
-6. ~~Tambah `prefers-reduced-motion` toggle atau reduced-motion media query.~~ ✅
-7. **Tambah `README` / TODO list** lain sesuka hati. ✅
+Validasi: `to`/`from` ≤100, `title` ≤200, `message` ≤400, `theme` salah → `pastel`, `music` salah → `ceria`. Rate limit 100 req / 15 menit per IP.
 
 ---
 
-## Catatan kolaborasi
+## Environment
 
-- `script.js` monolitik 600+ baris. Jika dua orang edit sekaligus, gunakan fitur `git` atau lock file saat edit.
-- Jangan pecah `THEMES` menjadi dua tanpa sinkronkan keduanya.
-- Jika menambah template baru: tambah entry di `THEMES`, tambah HTML card di `index.html`, dan (opsional) tambah di `buat-kartu.html` form.
-- Semua path gambar bersifat relatif dari root project (`/assets/images/...`).
+| Variabel | Wajib | Keterangan |
+|----------|-------|-----------|
+| `MONGODB_URI` | produksi | Connection string MongoDB Atlas |
+| `PORT` | tidak | Default `3000` |
+| `NODE_ENV` | tidak | `development` / `production` |
+
+`.env` di-gitignore — jangan commit kredensial.
+
+---
+
+## Deploy (Vercel)
+
+1. Push ke GitHub, import repo di Vercel.
+2. Set `MONGODB_URI` di **Settings → Environment Variables**.
+3. Redeploy (perubahan env var butuh redeploy).
+4. Atlas **Network Access** harus mengizinkan IP Vercel — pakai `0.0.0.0/0` untuk serverless.
+5. Cek `/api/health` → harus `{"db":"mongo"}`.
+
+`server.js` mengekspor `app` (Vercel serverless) dan hanya `app.listen()` saat dijalankan langsung.
+
+---
+
+## Catatan
+
+- Kartu kadaluarsa otomatis 90 hari lewat TTL index Mongo, atau fallback memori saat dev.
+- `THEMES` (di `script.js`) dan `THEME_IMG` (di `server.js`) harus tetap sinkron — tambah tema di keduanya.
+- Fallback memori dipakai otomatis kalau Mongo gagal konek; cek `/api/health` untuk memastikan `db: "mongo"`.
