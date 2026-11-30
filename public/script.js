@@ -84,23 +84,23 @@ class SoundEngine {
     this.isPlaying = true;
     this.currentTrack = type;
 
-    // Frequencies
+    // Frequencies — tiap melodi punya karakter beda: notes, waveform, tempo, gain, durasi
     const melodies = {
       ceria: {
         notes: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25],
-        type: 'triangle'
+        type: 'triangle', interval: 320, gain: 0.09, decay: 0.45
       },
       hangat: {
         notes: [440.00, 523.25, 659.25, 523.25, 392.00, 493.88, 587.33, 493.88, 349.23, 440.00, 523.25, 440.00, 392.00, 493.88, 587.33, 659.25],
-        type: 'sine'
+        type: 'sine', interval: 480, gain: 0.07, decay: 0.7
       },
       syahdu: {
-        notes: [392.00, 440.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00, 392.00, 493.88, 587.33, 659.25, 783.99, 659.25, 587.33, 493.88],
-        type: 'sine'
+        notes: [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23, 261.63, 311.13, 392.00, 311.13, 246.94, 293.66, 349.23, 293.66],
+        type: 'sine', interval: 560, gain: 0.055, decay: 0.9
       },
       semangat: {
-        notes: [783.99, 880.00, 987.77, 1046.50, 1174.66, 1046.50, 987.77, 880.00, 783.99, 880.00, 987.77, 1046.50, 1318.51, 1174.66, 1046.50, 987.77],
-        type: 'square'
+        notes: [659.25, 783.99, 880.00, 1046.50, 880.00, 783.99, 659.25, 783.99, 987.77, 1046.50, 1174.66, 1046.50, 987.77, 880.00, 783.99, 659.25],
+        type: 'sawtooth', interval: 220, gain: 0.035, decay: 0.28
       }
     };
 
@@ -119,18 +119,20 @@ class SoundEngine {
       osc.type = melodyObj.type;
       osc.frequency.setValueAtTime(freq, now);
 
+      const peak = melodyObj.gain || 0.08;
+      const decay = melodyObj.decay || 0.5;
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
 
       osc.connect(gain);
       gain.connect(this.ctx.destination);
 
       osc.start(now);
-      osc.stop(now + 0.55);
+      osc.stop(now + decay + 0.05);
 
       step++;
-      this.timer = setTimeout(playStep, 360);
+      this.timer = setTimeout(playStep, melodyObj.interval || 360);
     };
 
     playStep();
