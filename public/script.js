@@ -85,16 +85,27 @@ class SoundEngine {
     this.currentTrack = type;
 
     // Frequencies
-    const ceriaMelody = [
-      523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33,
-      523.25, 587.33, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25
-    ];
-    const hangatMelody = [
-      440.00, 523.25, 659.25, 523.25, 392.00, 493.88, 587.33, 493.88,
-      349.23, 440.00, 523.25, 440.00, 392.00, 493.88, 587.33, 659.25
-    ];
+    const melodies = {
+      ceria: {
+        notes: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25],
+        type: 'triangle'
+      },
+      hangat: {
+        notes: [440.00, 523.25, 659.25, 523.25, 392.00, 493.88, 587.33, 493.88, 349.23, 440.00, 523.25, 440.00, 392.00, 493.88, 587.33, 659.25],
+        type: 'sine'
+      },
+      syahdu: {
+        notes: [392.00, 440.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00, 392.00, 493.88, 587.33, 659.25, 783.99, 659.25, 587.33, 493.88],
+        type: 'sine'
+      },
+      semangat: {
+        notes: [783.99, 880.00, 987.77, 1046.50, 1174.66, 1046.50, 987.77, 880.00, 783.99, 880.00, 987.77, 1046.50, 1318.51, 1174.66, 1046.50, 987.77],
+        type: 'square'
+      }
+    };
 
-    const melody = type === 'hangat' ? hangatMelody : ceriaMelody;
+    const melodyObj = melodies[type] || melodies.ceria;
+    const melody = melodyObj.notes;
     let step = 0;
 
     const playStep = () => {
@@ -105,7 +116,7 @@ class SoundEngine {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
 
-      osc.type = type === 'hangat' ? 'sine' : 'triangle';
+      osc.type = melodyObj.type;
       osc.frequency.setValueAtTime(freq, now);
 
       gain.gain.setValueAtTime(0.001, now);

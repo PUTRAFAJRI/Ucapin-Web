@@ -124,7 +124,7 @@ app.post('/api/cards', async (req, res) => {
       title: String(title).slice(0, 200),
       message: String(message).slice(0, 400),
       theme: THEME_IMG[theme] ? theme : 'pastel',
-      music: ['ceria', 'hangat', 'none'].includes(music) ? music : 'ceria'
+      music: ['ceria', 'hangat', 'syahdu', 'semangat', 'none'].includes(music) ? music : 'ceria'
     });
 
     const shortUrl = `${req.protocol}://${req.get('host')}/k/${card.slug}`;
