@@ -516,7 +516,7 @@ if (isEditor) {
     }
     shareUrlIn.value = url;
     $('btnDirectOpen').href = url;
-    $('btnWaShare').href = 'https://wa.me/?text=' + encodeURIComponent('Ada kartu ucapan istimewa untukmu! 💌\nBuka di sini:\n' + url);
+    $('btnWaShare').href = 'https://wa.me/?text=' + encodeURIComponent('Ada kartu ucapan istimewa untukmu!\nBuka di sini:\n' + url);
     shareModal.classList.add('open');
   }
 
