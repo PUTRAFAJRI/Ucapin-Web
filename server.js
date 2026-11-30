@@ -68,7 +68,15 @@ async function connectDB() {
   }
 }
 
+// Koneksi dijalankan on-demand (jalan di lokal & Vercel serverless)
+let dbPromise = null;
+function ensureDB() {
+  if (!dbPromise) dbPromise = connectDB();
+  return dbPromise;
+}
+
 async function createCard(data) {
+  await ensureDB();
   const slug = nanoid(8);
   const doc = { slug, ...data, createdAt: new Date() };
   if (useMongo) await new CardModel(doc).save();
@@ -77,6 +85,7 @@ async function createCard(data) {
 }
 
 async function getCard(slug) {
+  await ensureDB();
   if (useMongo) return CardModel.findOne({ slug }).lean();
   return memory.get(slug) || null;
 }
