@@ -8,15 +8,16 @@ const isEditor   = !!document.getElementById('cardForm');
 const isReceiver = !!document.getElementById('envelopeScene');
 
 // ----------------------------------------------
-// MULTIMEDIA AUDIO ENGINE (Web Audio API - 100% Offline)
+// MULTIMEDIA AUDIO ENGINE (MP3 Based)
 // ----------------------------------------------
 class SoundEngine {
   constructor() {
-    this.ctx = null;
+    this.audioElement = null;
     this.isPlaying = false;
     this.currentTrack = null;
-    this.timer = null;
     this.isMuted = false;
+    // Web Audio API Context (hanya untuk SFX)
+    this.ctx = null;
   }
 
   init() {
@@ -29,7 +30,7 @@ class SoundEngine {
     }
   }
 
-  // Play paper / flap opening sound effect
+  // Play paper / flap opening sound effect (Procedural)
   playFlapSFX() {
     this.init();
     if (!this.ctx || this.isMuted) return;
@@ -51,7 +52,7 @@ class SoundEngine {
     osc.stop(now + 0.22);
   }
 
-  // Play sparkle / chime sound effect when opening envelope
+  // Play sparkle / chime sound effect (Procedural)
   playChimeSFX() {
     this.init();
     if (!this.ctx || this.isMuted) return;
@@ -75,74 +76,35 @@ class SoundEngine {
     });
   }
 
-  // Play melodic arpeggios (Piano / Kalimba style procedural BGM)
+  // Play MP3 background music
   playMelody(type = 'ceria') {
     this.stop();
-    this.init();
-    if (!this.ctx || this.isMuted || type === 'none') return;
+    if (this.isMuted || type === 'none') return;
 
     this.isPlaying = true;
     this.currentTrack = type;
 
-    // Frequencies — tiap melodi punya karakter beda: notes, waveform, tempo, gain, durasi
-    const melodies = {
-      ceria: {
-        notes: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25],
-        type: 'triangle', interval: 320, gain: 0.09, decay: 0.45
-      },
-      hangat: {
-        notes: [440.00, 523.25, 659.25, 523.25, 392.00, 493.88, 587.33, 493.88, 349.23, 440.00, 523.25, 440.00, 392.00, 493.88, 587.33, 659.25],
-        type: 'sine', interval: 480, gain: 0.07, decay: 0.7
-      },
-      syahdu: {
-        notes: [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23, 261.63, 311.13, 392.00, 311.13, 246.94, 293.66, 349.23, 293.66],
-        type: 'sine', interval: 560, gain: 0.055, decay: 0.9
-      },
-      semangat: {
-        notes: [659.25, 783.99, 880.00, 1046.50, 880.00, 783.99, 659.25, 783.99, 987.77, 1046.50, 1174.66, 1046.50, 987.77, 880.00, 783.99, 659.25],
-        type: 'sawtooth', interval: 220, gain: 0.035, decay: 0.28
-      }
+    const audioMap = {
+      ceria: '/assets/audio/ceria.mp3',
+      birthday: '/assets/audio/birthday.mp3',
+      congrats: '/assets/audio/congrats.mp3',
+      wedding: '/assets/audio/wedding.mp3',
+      semangat: '/assets/audio/semangat.mp3'
     };
 
-    const melodyObj = melodies[type] || melodies.ceria;
-    const melody = melodyObj.notes;
-    let step = 0;
-
-    const playStep = () => {
-      if (!this.isPlaying || this.isMuted) return;
-      const freq = melody[step % melody.length];
-      const now = this.ctx.currentTime;
-
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-
-      osc.type = melodyObj.type;
-      osc.frequency.setValueAtTime(freq, now);
-
-      const peak = melodyObj.gain || 0.08;
-      const decay = melodyObj.decay || 0.5;
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(peak, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
-
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + decay + 0.05);
-
-      step++;
-      this.timer = setTimeout(playStep, melodyObj.interval || 360);
-    };
-
-    playStep();
+    const src = audioMap[type] || audioMap.ceria;
+    this.audioElement = new Audio(src);
+    this.audioElement.loop = true;
+    this.audioElement.volume = 0.8;
+    this.audioElement.play().catch(e => console.warn('Audio play blocked/failed:', e));
   }
 
   stop() {
     this.isPlaying = false;
-    if (this.timer) {
-      clearTimeout(this.timer);
-      this.timer = null;
+    if (this.audioElement) {
+      this.audioElement.pause();
+      this.audioElement.currentTime = 0;
+      this.audioElement = null;
     }
   }
 
@@ -661,7 +623,7 @@ if (isReceiver) {
         clickStep = 2;
         audio.playChimeSFX();
 
-        // Musik melodi procedural (Web Audio API)
+        // Musik MP3
         if (music !== 'none') {
           setTimeout(() => audio.playMelody(music), 500);
         }
