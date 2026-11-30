@@ -4,16 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ucapin — Buat Kartu Ucapan</title>
+  <meta name="description" content="Editor kartu ucapan interaktif — pilih tema, tulis pesan, unduh PNG atau bagikan link." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ucapin — Buat Kartu Ucapan" />
+  <meta property="og:description" content="Editor kartu ucapan interaktif — pilih tema, tulis pesan, unduh PNG atau bagikan link." />
+  <meta property="og:image" content="assets/images/card-1.png" />
+  <link rel="icon" type="image/jpeg" href="assets/images/IT4904_logo_3_Ucapin.jpeg" />
+  <meta name="theme-color" content="#0f4cde" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
 </head>
 <body class="editor-body">
 
   <header class="navbar">
     <div class="container navbar__inner">
-      <a href="index.html" class="logo">ucapin</a>
+      <a href="index.html" class="logo"><img src="assets/images/IT4904_logo_3_Ucapin.jpeg" alt="ucapin" class="logo-img" /></a>
       <div class="nav-editor-meta">
         <span class="badge-pill">Mode Studio</span>
         <span class="editor-subtitle">Editor Kartu Interaktif</span>
@@ -52,6 +60,24 @@
               </button>
               <button type="button" class="theme-option" data-theme="grad" data-bg="#dceafb" data-img="assets/images/card-4.png">
                 <span class="theme-color-dot" style="background:#dceafb;"></span><span>Sky Blue</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="modern" data-bg="#fef3c7" data-img="assets/images/card-5.png">
+                <span class="theme-color-dot" style="background:#fef3c7;"></span><span>Modern Gold</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="dark" data-bg="#e2e8f0" data-img="assets/images/card-6.png">
+                <span class="theme-color-dot" style="background:#e2e8f0;"></span><span>Deep Slate</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="retro" data-bg="#ffedd5" data-img="assets/images/card-7.png">
+                <span class="theme-color-dot" style="background:#ffedd5;"></span><span>Retro Orange</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="soft" data-bg="#f0fdf4" data-img="assets/images/card-8.png">
+                <span class="theme-color-dot" style="background:#f0fdf4;"></span><span>Soft Mint</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="elegant" data-bg="#faf5ff" data-img="assets/images/card-9.png">
+                <span class="theme-color-dot" style="background:#faf5ff;"></span><span>Elegant Purple</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="kids" data-bg="#fff1f2" data-img="assets/images/card-10.png">
+                <span class="theme-color-dot" style="background:#fff1f2;"></span><span>Kids Rose</span>
               </button>
             </div>
           </div>

@@ -4,17 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ucapin — Ucapan kecil. Bahagia yang besar.</title>
+  <meta name="description" content="Buat kartu ucapan digital yang terasa seperti kamu. Pilih template, tulis pesan, tambahkan melodi musik, lalu bagikan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ucapin — Ucapan kecil. Bahagia yang besar." />
+  <meta property="og:description" content="Buat kartu ucapan digital yang terasa seperti kamu. Pilih template, tulis pesan, tambahkan melodi musik, lalu bagikan." />
+  <meta property="og:image" content="assets/images/card-1.png" />
+  <meta property="og:site_name" content="ucapin" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ucapin — Ucapan kecil. Bahagia yang besar." />
+  <meta name="twitter:description" content="Buat kartu ucapan digital yang terasa seperti kamu." />
+  <meta name="twitter:image" content="assets/images/card-1.png" />
+  <link rel="icon" type="image/jpeg" href="assets/images/IT4904_logo_3_Ucapin.jpeg" />
+  <meta name="theme-color" content="#0f4cde" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
 </head>
 <body>
 
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="container navbar__inner">
-      <a href="index.html" class="logo">ucapin</a>
+      <a href="index.html" class="logo"><img src="assets/images/IT4904_logo_3_Ucapin.jpeg" alt="ucapin" class="logo-img" /></a>
       <nav class="nav-links">
         <a href="#momen" class="nav-link">Momen</a>
         <a href="#template" class="nav-link nav-link--active">Template</a>
@@ -67,9 +80,7 @@
               <p class="card-float__greeting playfair">Selamat<br>ulang tahun!</p>
               <p class="card-float__sub">Semoga semua harapanmu<br>menjadi kenyataan.</p>
             </div>
-            <button class="card-float__save" type="button">
-              <img src="assets/icons/heart-card.svg" alt="Simpan" width="18" height="18" />
-            </button>
+
           </div>
         </a>
         <a href="buat-kartu.html?theme=floral&title=Terima%20Kasih" class="card-float card-float--right" title="Pilih template ini">
@@ -79,9 +90,7 @@
               <p class="card-float__greeting playfair">Terima<br>kasih</p>
               <p class="card-float__sub">Untuk semua hal kecil<br>yang begitu berarti.</p>
             </div>
-            <button class="card-float__save" type="button">
-              <img src="assets/icons/heart-card.svg" alt="Simpan" width="18" height="18" />
-            </button>
+
           </div>
         </a>
       </div>
@@ -167,7 +176,7 @@
                 <p class="tcard__greeting playfair">Selamat<br>ulang tahun!</p>
                 <p class="tcard__sub">Semoga semua harapanmu<br>menjadi kenyataan.</p>
               </div>
-              <button class="tcard__save" type="button"><img src="assets/icons/heart-card.svg" alt="" width="25" height="25" /></button>
+
             </div>
           </a>
           <p class="tcard__name">Pesta pastel</p>
@@ -182,7 +191,7 @@
                 <p class="tcard__greeting playfair">Terima<br>kasih</p>
                 <p class="tcard__sub">Untuk semua hal kecil<br>yang begitu berarti.</p>
               </div>
-              <button class="tcard__save" type="button"><img src="assets/icons/heart-card.svg" alt="" width="25" height="25" /></button>
+
             </div>
           </a>
           <p class="tcard__name">Bunga untukmu</p>
@@ -197,11 +206,11 @@
                 <p class="tcard__greeting playfair">Bahagia<br>selamanya</p>
                 <p class="tcard__sub">Dua hati, satu cerita.<br>Selamat menempuh hidup baru.</p>
               </div>
-              <button class="tcard__save" type="button"><img src="assets/icons/heart-card.svg" alt="" width="25" height="25" /></button>
+
             </div>
           </a>
           <p class="tcard__name">Janji selamanya</p>
-          <div class="tcard__meta"><span class="tcard__cat">Pernikahan</span><span class="tcard__access tcard__access--plus">Plus</span></div>
+          <div class="tcard__meta"><span class="tcard__cat">Pernikahan</span><span class="tcard__access">Gratis</span></div>
         </div>
 
         <div class="tcard" data-category="lulus">
@@ -212,11 +221,95 @@
                 <p class="tcard__greeting playfair">Kamu<br>hebat!</p>
                 <p class="tcard__sub">Satu mimpi terwujud.<br>Saatnya mengejar yang baru.</p>
               </div>
-              <button class="tcard__save" type="button"><img src="assets/icons/heart-card.svg" alt="" width="25" height="25" /></button>
+
             </div>
           </a>
           <p class="tcard__name">Langkah baru</p>
           <div class="tcard__meta"><span class="tcard__cat">Kelulusan</span><span class="tcard__access">Gratis</span></div>
+        </div>
+
+        <div class="tcard" data-category="ultah">
+          <a href="buat-kartu.html?theme=modern&title=Rayakan%20Hari%20Ini" class="tcard__link">
+            <div class="tcard__preview" style="background:#fef3c7;">
+              <img src="assets/images/card-5.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Rayakan<br>hari ini</p>
+                <p class="tcard__sub">Setiap detik adalah hadiah.<br>Selamat atas pencapaianmu.</p>
+              </div>
+            </div>
+          </a>
+          <p class="tcard__name">Modern Gold</p>
+          <div class="tcard__meta"><span class="tcard__cat">Ulang tahun</span><span class="tcard__access">Gratis</span></div>
+        </div>
+
+        <div class="tcard" data-category="makasih">
+          <a href="buat-kartu.html?theme=dark&title=Terima%20Kasih%20Tulus" class="tcard__link">
+            <div class="tcard__preview" style="background:#e2e8f0;">
+              <img src="assets/images/card-6.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Terima kasih<br>tulus</p>
+                <p class="tcard__sub">Untuk dukungan tanpa henti.<br>Kamu adalah inspirasiku.</p>
+              </div>
+            </div>
+          </a>
+          <p class="tcard__name">Deep Slate</p>
+          <div class="tcard__meta"><span class="tcard__cat">Terima kasih</span><span class="tcard__access">Gratis</span></div>
+        </div>
+
+        <div class="tcard" data-category="nikah">
+          <a href="buat-kartu.html?theme=retro&title=Awal%20Selamanya" class="tcard__link">
+            <div class="tcard__preview" style="background:#ffedd5;">
+              <img src="assets/images/card-7.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Awal<br>selamanya</p>
+                <p class="tcard__sub">Dua jiwa, satu janji suci.<br>Selamat menempuh babak baru.</p>
+              </div>
+            </div>
+          </a>
+          <p class="tcard__name">Retro Orange</p>
+          <div class="tcard__meta"><span class="tcard__cat">Pernikahan</span><span class="tcard__access">Gratis</span></div>
+        </div>
+
+        <div class="tcard" data-category="lulus">
+          <a href="buat-kartu.html?theme=soft&title=Langkah%20Penuh%20Arti" class="tcard__link">
+            <div class="tcard__preview" style="background:#f0fdf4;">
+              <img src="assets/images/card-8.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Langkah<br>penuh arti</p>
+                <p class="tcard__sub">Satu tahap terlewati.<br>Dunia menanti petualanganmu.</p>
+              </div>
+            </div>
+          </a>
+          <p class="tcard__name">Soft Mint</p>
+          <div class="tcard__meta"><span class="tcard__cat">Kelulusan</span><span class="tcard__access">Gratis</span></div>
+        </div>
+
+        <div class="tcard" data-category="ultah">
+          <a href="buat-kartu.html?theme=elegant&title=Semoga%20Bahagia" class="tcard__link">
+            <div class="tcard__preview" style="background:#faf5ff;">
+              <img src="assets/images/card-9.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Semoga<br>bahagia</p>
+                <p class="tcard__sub">Di hari istimewamu ini,<br>semua doa terbaik untukmu.</p>
+              </div>
+            </div>
+          </a>
+          <p class="tcard__name">Elegant Purple</p>
+          <div class="tcard__meta"><span class="tcard__cat">Ulang tahun</span><span class="tcard__access">Gratis</span></div>
+        </div>
+
+        <div class="tcard" data-category="makasih">
+          <a href="buat-kartu.html?theme=kids&title=Penuh%20Keceriaan" class="tcard__link">
+            <div class="tcard__preview" style="background:#fff1f2;">
+              <img src="assets/images/card-10.png" alt="" class="tcard__bg" />
+              <div class="tcard__msg">
+                <p class="tcard__greeting playfair">Penuh<br>keceriaan</p>
+                <p class="tcard__sub">Terima kasih sudah berbagi tawa.<br>Kamu membuat hari jadi cerah.</p>
+              </div>
+            </div>
+          </a>
+          <p class="tcard__name">Kids Rose</p>
+          <div class="tcard__meta"><span class="tcard__cat">Terima kasih</span><span class="tcard__access">Gratis</span></div>
         </div>
       </div>
     </div>
@@ -263,7 +356,7 @@
     </div>
     <div class="footer-bar">
       <div class="container footer-bar__inner">
-        <span class="logo logo--sm">ucapin</span>
+        <a href="index.html" class="logo logo--sm"><img src="assets/images/IT4904_logo_3_Ucapin.jpeg" alt="ucapin" class="logo-img logo-img--sm" /></a>
         <nav class="footer-nav">
           <a href="#">Tentang kami</a>
           <a href="#">Bantuan</a>

@@ -1,0 +1,16 @@
+{
+  "name": "ucapin — Kartu Ucapan Digital",
+  "short_name": "ucapin",
+  "description": "Kartu ucapan digital interaktif dengan melodi procedural",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f4cde",
+  "theme_color": "#0f4cde",
+  "icons": [
+    {
+      "src": "assets/images/IT4904_logo_3_Ucapin.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
+}

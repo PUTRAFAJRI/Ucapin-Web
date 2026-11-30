@@ -106,6 +106,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .navbar__inner { display: flex; align-items: center; height: 88px; }
 
 .logo { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 30px; color: #0f4cde; flex-shrink: 0; }
+.logo-img { height: 75px; width: auto; display: block; border-radius: 8px; }
+.logo-img--sm { height: 75px; }
 .logo--sm { font-size: 24px; }
 
 .nav-links { display: flex; gap: 40px; margin-left: auto; margin-right: auto; padding-left: 60px; }
@@ -176,12 +178,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .card-float__greeting { font-size: 25px; font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
 .card-float__sub { font-size: 10px; line-height: 1.35; color: #334155; }
-.card-float__save {
-  position: absolute; top: 12px; right: 11px; width: 34px; height: 34px; border-radius: 50%;
-  background: rgba(255,255,255,.86); display: flex; align-items: center; justify-content: center;
-}
-.card-float__save:hover { background: #fff; }
-
 @media (max-width: 1100px) {
   .hero__title { font-size: 44px; }
   .card-float__inner { width: 180px; height: 232px; }
@@ -252,17 +248,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .tcard__msg { position: absolute; left: 8.3%; top: 17.4%; width: 83.8%; text-align: center; color: #0f234a; }
 .tcard__greeting { font-size: clamp(18px, 2.6vw, 40px); font-weight: 600; line-height: 1.12; margin-bottom: .36em; }
 .tcard__sub { font-size: clamp(7px, .95vw, 14px); line-height: 1.4; }
-.tcard__save {
-  position: absolute; top: 4.1%; right: 5%; width: 15%; aspect-ratio: 1;
-  background: rgba(255,255,255,.86); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-}
-.tcard__save img { width: 54%; height: 54%; object-fit: contain; }
 .tcard__name { font-size: 15px; font-weight: 600; color: #162748; margin-top: 12px; margin-bottom: 4px; }
 .tcard__meta { display: flex; justify-content: space-between; }
 .tcard__cat { font-size: 13px; color: #64748b; }
 .tcard__access { font-size: 12px; font-weight: 500; color: #0f4cde; }
-.tcard__access--plus { color: #805b2a; }
 
 @media (max-width: 800px) { .template-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 
@@ -847,3 +836,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .75; transform: scale(1.03); } }
+
+/* ==============================================
+   REDUCED MOTION
+   ============================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

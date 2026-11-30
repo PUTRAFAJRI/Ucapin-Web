@@ -146,6 +146,73 @@ class SoundEngine {
 
 const audio = new SoundEngine();
 
+// ==============================================
+// DATA SHARED (single source of truth)
+// ==============================================
+const THEMES = {
+  pastel:  { bg: '#fbe2d4', img: 'assets/images/card-1.png' },
+  floral:  { bg: '#f1e9dd', img: 'assets/images/card-2.png' },
+  wedding: { bg: '#efe3f5', img: 'assets/images/card-3.png' },
+  grad:    { bg: '#dceafb', img: 'assets/images/card-4.png' },
+  modern:  { bg: '#fef3c7', img: 'assets/images/card-5.png' },
+  dark:    { bg: '#e2e8f0', img: 'assets/images/card-6.png' },
+  retro:   { bg: '#ffedd5', img: 'assets/images/card-7.png' },
+  soft:    { bg: '#f0fdf4', img: 'assets/images/card-8.png' },
+  elegant: { bg: '#faf5ff', img: 'assets/images/card-9.png' },
+  kids:    { bg: '#fff1f2', img: 'assets/images/card-10.png' }
+};
+
+// Konfeti sederhana tanpa dependensi eksternal
+function burstConfetti() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#0f4cde', '#e11d48', '#0f234a', '#fbe2d4', '#162748'];
+  const count = 60;
+  const canvas = document.createElement('canvas');
+  canvas.style.position = 'fixed';
+  canvas.style.top = '0';
+  canvas.style.left = '0';
+  canvas.style.width = '100vw';
+  canvas.style.height = '100vh';
+  canvas.style.pointerEvents = 'none';
+  canvas.style.zIndex = '9999';
+  document.body.appendChild(canvas);
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const pieces = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    vx: (Math.random() - 0.5) * 4,
+    vy: Math.random() * 6 + 2,
+    rot: Math.random() * 360,
+    vr: (Math.random() - 0.5) * 10,
+    size: Math.random() * 6 + 4,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frame = 0;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+    }
+    frame++;
+    if (frame < 120) {
+      requestAnimationFrame(tick);
+    } else {
+      canvas.remove();
+    }
+  }
+  tick();
+}
+
 // ----------------------------------------------
 // 3D TILT EFFECT FOR CARDS
 // ----------------------------------------------
@@ -317,7 +384,13 @@ function downloadCardAsImage({ bgUrl, to, headline, message, from, fileName = 'k
     link.click();
   };
 
-  bgImg.src = bgUrl;
+  bgImg.onerror = () => alert('Gagal memuat latar kartu. Cek path atau koneksi.');
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { bgImg.src = bgUrl; });
+  } else {
+    bgImg.src = bgUrl;
+  }
 }
 
 // ----------------------------------------------
@@ -349,27 +422,10 @@ document.querySelectorAll('.filter-row').forEach(row => {
   });
 });
 
-// Save button heart toggle
-document.querySelectorAll('.tcard__save, .card-float__save').forEach(btn => {
-  btn.addEventListener('click', e => {
-    e.preventDefault();
-    e.stopPropagation();
-    const on = btn.classList.toggle('saved');
-    btn.style.background = on ? 'rgba(255,80,80,.9)' : 'rgba(255,255,255,.86)';
-  });
-});
-
 // ==============================================
 // EDITOR PAGE (BUAT-KARTU.HTML)
 // ==============================================
 if (isEditor) {
-  const THEMES = {
-    pastel:  { bg: '#fbe2d4', img: 'assets/images/card-1.png' },
-    floral:  { bg: '#f1e9dd', img: 'assets/images/card-2.png' },
-    wedding: { bg: '#efe3f5', img: 'assets/images/card-3.png' },
-    grad:    { bg: '#dceafb', img: 'assets/images/card-4.png' }
-  };
-
   const $ = id => document.getElementById(id);
   const liveCard      = $('liveCard');
   const liveCardBg    = $('liveCardBg');
@@ -431,25 +487,58 @@ if (isEditor) {
     });
   });
 
-  // Build URL for Sharing
-  function buildUrl() {
-    const selectedMusic = document.querySelector('input[name="musicChoice"]:checked')?.value || 'ceria';
+  function buildLegacyUrl() {
+    const music = document.querySelector('input[name="musicChoice"]:checked')?.value || 'ceria';
     const p = new URLSearchParams({
-      to:      recipientIn.value.trim() || 'Kamu',
-      from:    senderIn.value.trim()    || 'Seseorang',
-      title:   headlineIn.value.trim()  || 'Sebuah Ucapan',
-      msg:     messageIn.value.trim(),
-      theme:   activeTheme,
-      music:   selectedMusic
+      to: recipientIn.value.trim() || 'Kamu',
+      from: senderIn.value.trim() || 'Seseorang',
+      title: headlineIn.value.trim() || 'Sebuah Ucapan',
+      msg: messageIn.value.trim() || 'Semoga harimu menyenangkan!',
+      theme: activeTheme,
+      music: music
     });
     return new URL('penerima.html?' + p.toString(), location.href).href;
+  }
+
+  async function createShortLink() {
+    const music = document.querySelector('input[name="musicChoice"]:checked')?.value || 'ceria';
+    const payload = {
+      to: recipientIn.value.trim() || 'Kamu',
+      from: senderIn.value.trim() || 'Seseorang',
+      title: headlineIn.value.trim() || 'Sebuah Ucapan',
+      message: messageIn.value.trim() || 'Semoga harimu menyenangkan!',
+      theme: activeTheme,
+      music: music
+    };
+    const res = await fetch('/api/cards', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Gagal membuat link');
+    }
+    const data = await res.json();
+    return data.shortUrl;
   }
 
   const shareModal = $('shareModal');
   const shareUrlIn = $('shareUrlInput');
 
-  function openShare() {
-    const url = buildUrl();
+  async function openShare() {
+    const btns = [$('btnGenerateLink'), $('btnShareTop')];
+    btns.forEach(b => { if (b) { b.disabled = true; b.dataset.orig = b.textContent; b.textContent = 'Membuat link...'; } });
+    let url;
+    try {
+      url = await createShortLink();
+    } catch (e) {
+      // Backend tidak tersedia (mis. Live Server) → fallback ke link panjang
+      console.warn('Shortlink gagal, pakai link panjang:', e.message);
+      url = buildLegacyUrl();
+    } finally {
+      btns.forEach(b => { if (b) { b.disabled = false; b.textContent = b.dataset.orig || b.textContent; } });
+    }
     shareUrlIn.value = url;
     $('btnDirectOpen').href = url;
     $('btnWaShare').href = 'https://wa.me/?text=' + encodeURIComponent('Ada kartu ucapan istimewa untukmu! 💌\nBuka di sini:\n' + url);
@@ -458,7 +547,7 @@ if (isEditor) {
 
   $('btnGenerateLink')?.addEventListener('click', openShare);
   $('btnShareTop')?.addEventListener('click', openShare);
-  $('btnPreviewPenerima')?.addEventListener('click', () => { location.href = buildUrl(); });
+  $('btnPreviewPenerima')?.addEventListener('click', () => { location.href = buildLegacyUrl(); });
   $('btnCloseModal')?.addEventListener('click', () => shareModal.classList.remove('open'));
   shareModal?.addEventListener('click', e => { if (e.target === shareModal) shareModal.classList.remove('open'); });
 
@@ -478,134 +567,152 @@ if (isEditor) {
 // RECEIVER PAGE (PENERIMA.HTML) — 2-STEP INTERACTION
 // ==============================================
 if (isReceiver) {
-  const THEMES = {
-    pastel:  { bg: '#fbe2d4', img: 'assets/images/card-1.png' },
-    floral:  { bg: '#f1e9dd', img: 'assets/images/card-2.png' },
-    wedding: { bg: '#efe3f5', img: 'assets/images/card-3.png' },
-    grad:    { bg: '#dceafb', img: 'assets/images/card-4.png' }
+  // Detect if we're on a /k/:slug URL
+  const pathParts = location.pathname.split('/');
+  const isShortLink = pathParts.length >= 3 && pathParts[pathParts.length - 2] === 'k';
+  const slug = isShortLink ? pathParts[pathParts.length - 1] : null;
+
+  // Default data from query params (legacy / preview mode)
+  const fallback = {
+    to: qs.get('to') || 'Untukmu yang Berharga',
+    from: qs.get('from') || 'Seseorang yang Peduli',
+    title: qs.get('title') || 'Selamat Ulang Tahun!',
+    message: qs.get('msg') || 'Semoga hari-harimu selalu dipenuhi senyuman, kebahagiaan, dan kesehatan. Terima kasih selalu menjadi bagian terbaik dalam hidup!',
+    theme: THEMES[qs.get('theme')] ? qs.get('theme') : 'pastel',
+    music: qs.get('music') || 'ceria'
   };
 
-  const to    = qs.get('to')    || 'Untukmu yang Berharga';
-  const from  = qs.get('from')  || 'Seseorang yang Peduli';
-  const title = qs.get('title') || 'Selamat Ulang Tahun!';
-  const msg   = qs.get('msg')   || 'Semoga hari-harimu selalu dipenuhi senyuman, kebahagiaan, dan kesehatan. Terima kasih selalu menjadi bagian terbaik dalam hidup!';
-  const theme = THEMES[qs.get('theme')] ? qs.get('theme') : 'pastel';
-  const musicChoice = qs.get('music') || 'ceria';
-
-  document.getElementById('envelopeToText').textContent = 'Untuk ' + to;
-  document.title = 'ucapin — Untuk ' + to;
-
-  // Set kartu intip asli (peek greeting card) di dalam amplop
-  const peekCardBg = document.getElementById('peekCardBg');
-  if (peekCardBg) peekCardBg.src = THEMES[theme].img;
-  const peekTo = document.getElementById('peekTo');
-  if (peekTo) peekTo.textContent = 'UNTUK: ' + to.toUpperCase();
-  const peekTitle = document.getElementById('peekTitle');
-  if (peekTitle) peekTitle.textContent = title;
-  const peekBy = document.getElementById('peekBy');
-  if (peekBy) peekBy.textContent = 'by ' + from;
-
-  document.getElementById('finalTo').textContent       = 'Untuk: ' + to;
-  document.getElementById('finalHeadline').textContent = title;
-  document.getElementById('finalMessage').textContent  = msg;
-  document.getElementById('finalFrom').textContent     = from;
-  document.getElementById('finalCard').style.background = THEMES[theme].bg;
-  document.getElementById('finalCardBg').src           = THEMES[theme].img;
-
-  init3DTilt(document.getElementById('finalCard'));
-
-  // ── ALUR DUA KALI KLIK INTERAKTIF ──
-  // Klik 1: Buka flap atas, kartu ngeslide keluar sedikit (menampilkan "Dari Siapa")
-  // Klik 2: Kartu meluncur penuh keluar, amplop hilang, kartu utama terbuka & musik play
-  const scene  = document.getElementById('envelopeScene');
-  const reveal = document.getElementById('revealedScene');
-  const wrap   = document.getElementById('envelopeBtn');
-  const prompt = document.getElementById('envelopePrompt');
-  let clickStep = 0;
-
-  function handleEnvelopeInteraction() {
-    if (clickStep === 0) {
-      // ── KLIK PERTAMA: Buka flap amplop & kartu meluncur keluar sedikit ──
-      clickStep = 1;
-      audio.playFlapSFX();
-      wrap.classList.add('step1');
-      scene.classList.add('step1-active');
-
-      if (prompt) {
-        prompt.textContent = 'Ketuk kartu untuk membaca pesan lengkap 💌';
-        prompt.style.color = '#e11d48';
+  async function loadCard() {
+    if (!slug) return fallback;
+    try {
+      const res = await fetch('/api/cards/' + encodeURIComponent(slug));
+      if (res.ok) {
+        const data = await res.json();
+        if (data.card) return { ...fallback, ...data.card };
+      } else if (res.status === 404) {
+        // Tampilkan 404
+        window.location.replace('/404.html');
+        return null;
       }
-    } else if (clickStep === 1) {
-      // ── KLIK KEDUA: Kartu meluncur keluar penuh & amplop mekar ke kartu utama ──
-      clickStep = 2;
-      audio.playChimeSFX();
-
-      if (musicChoice !== 'none') {
-        setTimeout(() => audio.playMelody(musicChoice), 500);
-      }
-
-      wrap.classList.add('step2');
-      scene.classList.add('fading-out');
-
-      setTimeout(() => {
-        scene.style.display = 'none';
-        reveal.style.display = 'flex';
-        burstConfetti();
-      }, 550);
+    } catch (e) {
+      console.warn('Gagal fetch kartu, pakai fallback:', e);
     }
+    return fallback;
   }
 
-  wrap?.addEventListener('click', handleEnvelopeInteraction);
-  wrap?.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleEnvelopeInteraction();
+  loadCard().then(card => {
+    if (!card) return; // Redirected to 404
+
+    const { to, from, title, message, theme, music } = card;
+
+    document.getElementById('envelopeToText').textContent = 'Untuk ' + to;
+    document.title = 'ucapin — Untuk ' + to;
+
+    // Set kartu intip asli
+    const peekCardBg = document.getElementById('peekCardBg');
+    if (peekCardBg) peekCardBg.src = THEMES[theme].img;
+    const peekTo = document.getElementById('peekTo');
+    if (peekTo) peekTo.textContent = 'UNTUK: ' + to.toUpperCase();
+    const peekTitle = document.getElementById('peekTitle');
+    if (peekTitle) peekTitle.textContent = title;
+    const peekBy = document.getElementById('peekBy');
+    if (peekBy) peekBy.textContent = 'by ' + from;
+
+    document.getElementById('finalTo').textContent       = 'Untuk: ' + to;
+    document.getElementById('finalHeadline').textContent = title;
+    document.getElementById('finalMessage').textContent  = message;
+    document.getElementById('finalFrom').textContent     = from;
+    document.getElementById('finalCard').style.background = THEMES[theme].bg;
+    document.getElementById('finalCardBg').src           = THEMES[theme].img;
+
+    init3DTilt(document.getElementById('finalCard'));
+
+    // ── ALUR DUA KALI KLIK INTERAKTIF ──
+    const scene  = document.getElementById('envelopeScene');
+    const reveal = document.getElementById('revealedScene');
+    const wrap   = document.getElementById('envelopeBtn');
+    const prompt = document.getElementById('envelopePrompt');
+    let clickStep = 0;
+
+    function handleEnvelopeInteraction() {
+      if (clickStep === 0) {
+        clickStep = 1;
+        audio.playFlapSFX();
+        wrap.classList.add('step1');
+        scene.classList.add('step1-active');
+        if (prompt) {
+          prompt.textContent = 'Ketuk kartu untuk membaca pesan lengkap 💌';
+          prompt.style.color = '#e11d48';
+        }
+      } else if (clickStep === 1) {
+        clickStep = 2;
+        audio.playChimeSFX();
+
+        // Musik melodi procedural (Web Audio API)
+        if (music !== 'none') {
+          setTimeout(() => audio.playMelody(music), 500);
+        }
+
+        wrap.classList.add('step2');
+        scene.classList.add('fading-out');
+        setTimeout(() => {
+          scene.style.display = 'none';
+          reveal.style.display = 'flex';
+          burstConfetti();
+        }, 550);
+      }
     }
-  });
 
-  // Jika parameter ?demo=1, jalankan otomatis bertahap agar penguji langsung melihat alurnya
-  if (qs.get('demo') === '1') {
-    setTimeout(() => {
-      handleEnvelopeInteraction(); // Klik 1 otomatis
-      setTimeout(() => {
-        handleEnvelopeInteraction(); // Klik 2 otomatis
-      }, 1400);
-    }, 500);
-  }
-
-  // Audio Toggle Button
-  const audioBtn = document.getElementById('audioToggleBtn');
-  const audioLabel = document.getElementById('audioLabel');
-  const audioIcon = document.getElementById('audioIcon');
-
-  audioBtn?.addEventListener('click', () => {
-    const muted = audio.toggleMute();
-    audioBtn.classList.toggle('muted', muted);
-    audioIcon.textContent = muted ? '🔇' : '🎵';
-    audioLabel.textContent = muted ? 'Musik: Hening' : 'Musik: Aktif';
-  });
-
-  // Download Card from Receiver
-  document.getElementById('btnDownloadReceiver')?.addEventListener('click', () => {
-    downloadCardAsImage({
-      bgUrl: THEMES[theme].img,
-      to: to,
-      headline: title,
-      message: msg,
-      from: from,
-      fileName: `ucapin-${to}.png`
+    wrap?.addEventListener('click', handleEnvelopeInteraction);
+    wrap?.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleEnvelopeInteraction();
+      }
     });
-  });
 
-  // Reply Modal
-  const replyModal = document.getElementById('replyModal');
-  document.getElementById('btnBalas')?.addEventListener('click', () => replyModal.classList.add('open'));
-  document.getElementById('btnCloseReplyModal')?.addEventListener('click', () => replyModal.classList.remove('open'));
-  replyModal?.addEventListener('click', e => { if (e.target === replyModal) replyModal.classList.remove('open'); });
+    // Demo mode
+    if (qs.get('demo') === '1') {
+      setTimeout(() => {
+        handleEnvelopeInteraction();
+        setTimeout(() => handleEnvelopeInteraction(), 1400);
+      }, 500);
+    }
 
-  document.getElementById('btnSendWaReply')?.addEventListener('click', () => {
-    const text = document.getElementById('replyMessageInput').value;
-    location.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n\n— dibalas lewat ucapin');
+    // Audio Toggle Button
+    const audioBtn = document.getElementById('audioToggleBtn');
+    const audioLabel = document.getElementById('audioLabel');
+    const audioIcon = document.getElementById('audioIcon');
+
+    audioBtn?.addEventListener('click', () => {
+      const muted = audio.toggleMute();
+      audioBtn.classList.toggle('muted', muted);
+      audioIcon.textContent = muted ? '🔇' : '🎵';
+      audioLabel.textContent = muted ? 'Musik: Hening' : 'Musik: Aktif';
+    });
+
+    // Download Card from Receiver
+    document.getElementById('btnDownloadReceiver')?.addEventListener('click', () => {
+      downloadCardAsImage({
+        bgUrl: THEMES[theme].img,
+        to: to,
+        headline: title,
+        message: message,
+        from: from,
+        fileName: `ucapin-${to}.png`
+      });
+    });
+
+    // Reply Modal
+    const replyModal = document.getElementById('replyModal');
+    document.getElementById('btnBalas')?.addEventListener('click', () => replyModal.classList.add('open'));
+    document.getElementById('btnCloseReplyModal')?.addEventListener('click', () => replyModal.classList.remove('open'));
+    replyModal?.addEventListener('click', e => { if (e.target === replyModal) replyModal.classList.remove('open'); });
+
+    document.getElementById('btnSendWaReply')?.addEventListener('click', () => {
+      const text = document.getElementById('replyMessageInput').value;
+      location.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n\n— dibalas lewat ucapin');
+    });
   });
 }
 
