@@ -182,11 +182,16 @@ app.use((req, res) => {
 });
 
 // ==============================================
-// START
+// START (hanya untuk lokal development, Vercel akan override)
 // ==============================================
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`🚀 ucapin running on http://localhost:${PORT}`);
-    console.log(`📦 Environment: ${process.env.NODE_ENV || 'development'}`);
+if (require.main === module) {
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`🚀 ucapin running on http://localhost:${PORT}`);
+      console.log(`📦 Environment: ${process.env.NODE_ENV || 'development'}`);
+    });
   });
-});
+}
+
+// Export untuk Vercel Serverless Function
+module.exports = app;
