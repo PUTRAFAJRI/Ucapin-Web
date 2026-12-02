@@ -98,7 +98,10 @@ const THEME_IMG = {
   wedding: '/assets/images/card-3.png', grad: '/assets/images/card-4.png',
   modern: '/assets/images/card-5.png', dark: '/assets/images/card-6.png',
   retro: '/assets/images/card-7.png', soft: '/assets/images/card-8.png',
-  elegant: '/assets/images/card-9.png', kids: '/assets/images/card-10.png'
+  elegant: '/assets/images/card-9.png', kids: '/assets/images/card-10.png',
+  kado1: '/assets/images/card-11.png', kado2: '/assets/images/card-12.png',
+  kado3: '/assets/images/card-13.png', kado4: '/assets/images/card-14.png',
+  kado5: '/assets/images/card-15.png'
 };
 
 // ==============================================

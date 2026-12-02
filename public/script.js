@@ -134,7 +134,12 @@ const THEMES = {
   retro:   { bg: '#ffedd5', img: '/assets/images/card-7.png' },
   soft:    { bg: '#f0fdf4', img: '/assets/images/card-8.png' },
   elegant: { bg: '#faf5ff', img: '/assets/images/card-9.png' },
-  kids:    { bg: '#fff1f2', img: '/assets/images/card-10.png' }
+  kids:    { bg: '#fff1f2', img: '/assets/images/card-10.png' },
+  kado1:   { bg: '#fbe2d4', img: '/assets/images/card-11.png' },
+  kado2:   { bg: '#efe3f5', img: '/assets/images/card-12.png' },
+  kado3:   { bg: '#dceafb', img: '/assets/images/card-13.png' },
+  kado4:   { bg: '#fef3c7', img: '/assets/images/card-14.png' },
+  kado5:   { bg: '#e2e8f0', img: '/assets/images/card-15.png' }
 };
 
 // Konfeti sederhana tanpa dependensi eksternal
