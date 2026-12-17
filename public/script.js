@@ -86,10 +86,8 @@ class SoundEngine {
 
     const audioMap = {
       ceria: '/assets/audio/ceria.mp3',
-      birthday: '/assets/audio/birthday.mp3',
-      congrats: '/assets/audio/congrats.mp3',
-      wedding: '/assets/audio/wedding.mp3',
-      semangat: '/assets/audio/semangat.mp3'
+      lulus: '/assets/audio/lulus.mp3',
+      syukuran: '/assets/audio/syukuran.mp3'
     };
 
     const src = audioMap[type] || audioMap.ceria;
